@@ -12,7 +12,7 @@
 # in the following format <name>-<version>-<commit_date>.xz
 
 Name:           fcitx5
-Version:        5.1.21
+Version:        5.1.25
 Release:        %{?commit_date:~0.%{commit_date}.}1
 Summary:        maybe a new fcitx.
 Group:          Development
@@ -30,19 +30,21 @@ Source1:        %name.service
 Source2:        xim.d-%name
 Source3:        macros.%name
 Source4:        Fcitx.svg
-
+Source5:        https://github.com/react/yoga/archive/refs/tags/v3.2.2.tar.gz
 BuildSystem:    cmake
+
 # has a bug where it needs a library it needs to build (wrong path) 
 # to write spellcheck from a download
 BuildOption:    -DBUILD_SPELL_DICT:BOOL=OFF -DENABLE_TEST:BOOL=OFF
 
-BuildRequires:  librsvg2
+BuildRequires:  librsvg2-devel
 BuildRequires:  gettext-devel
 BuildRequires:  cmake(fmt)
 BuildRequires:  cmake(ECM)
 BuildRequires:  cmake(json-c)
-BuildRequires:  cmake(dbus1)
 BuildRequires:  cmake(xcbimdkit)
+BuildRequires:  cmake(nlohmann_json)
+BuildRequires:  cmake(PlasmaWaylandProtocols)
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(xcb)
 BuildRequires:  pkgconfig(xcb-ewmh)
@@ -117,6 +119,12 @@ Obsoletes:      %{_lib}fcitx-utils0 < 5
 
 %description -n %{_lib}Fcitx5Utils2
 This package provides utility libraries for %name.
+
+%prep
+%autosetup -n %{name}-%{version} -a 5
+
+rm -rf third_party/yoga
+mv yoga-3.2.2 third_party/yoga
 
 %install
 install -D -m 0644 %{S:1} %{buildroot}%{_userunitdir}/%name.service

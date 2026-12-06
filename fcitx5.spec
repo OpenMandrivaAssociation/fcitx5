@@ -37,6 +37,7 @@ BuildSystem:    cmake
 # to write spellcheck from a download
 BuildOption:    -DBUILD_SPELL_DICT:BOOL=OFF -DENABLE_TEST:BOOL=OFF
 
+BuildRequires:  librsvg
 BuildRequires:  librsvg2-devel
 BuildRequires:  gettext-devel
 BuildRequires:  cmake(fmt)
